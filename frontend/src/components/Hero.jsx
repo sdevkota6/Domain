@@ -1,7 +1,29 @@
-import React from 'react';
+import React, { useEffect, useState } from 'react';
 import { Button } from './ui/button';
+import { domainApi } from '../services/api';
 
 const Hero = () => {
+  const [stats, setStats] = useState({
+    domains_analyzed: '170,000+',
+    daily_analysis: '50,000+',
+    surface_rate: '< 25%',
+    junk_filtered: '100%'
+  });
+
+  useEffect(() => {
+    const fetchStats = async () => {
+      try {
+        const platformStats = await domainApi.getStats();
+        setStats(platformStats);
+      } catch (error) {
+        console.error('Failed to fetch platform stats:', error);
+        // Keep default values on error
+      }
+    };
+
+    fetchStats();
+  }, []);
+
   return (
     <section className="bg-white py-20">
       <div className="container mx-auto px-4 text-center">
@@ -35,15 +57,15 @@ const Hero = () => {
           
           <div className="grid grid-cols-1 md:grid-cols-3 gap-8 max-w-3xl mx-auto text-center">
             <div>
-              <div className="text-2xl font-bold text-gray-900 mb-2">170,000+</div>
+              <div className="text-2xl font-bold text-gray-900 mb-2">{stats.domains_analyzed || '170,000+'}</div>
               <div className="text-gray-600">domains analyzed daily</div>
             </div>
             <div>
-              <div className="text-2xl font-bold text-gray-900 mb-2">&lt; 25%</div>
+              <div className="text-2xl font-bold text-gray-900 mb-2">{stats.surface_rate || '< 25%'}</div>
               <div className="text-gray-600">of analyzed domains</div>
             </div>
             <div>
-              <div className="text-2xl font-bold text-gray-900 mb-2">100%</div>
+              <div className="text-2xl font-bold text-gray-900 mb-2">{stats.junk_filtered || '100%'}</div>
               <div className="text-gray-600">junk filtered out</div>
             </div>
           </div>
