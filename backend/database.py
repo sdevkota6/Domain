@@ -27,7 +27,7 @@ async def create_indexes():
     """Create database indexes for better performance"""
     global database
     
-    if database:
+    if database is not None:
         # Domain indexes
         await database.domains.create_index("domain", unique=True)
         await database.domains.create_index("snag_score")
