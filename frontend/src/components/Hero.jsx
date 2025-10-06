@@ -39,7 +39,7 @@ const Hero = () => {
               <div className="text-gray-600">domains analyzed daily</div>
             </div>
             <div>
-              <div className="text-2xl font-bold text-gray-900 mb-2">< 25%</div>
+              <div className="text-2xl font-bold text-gray-900 mb-2">&lt; 25%</div>
               <div className="text-gray-600">of analyzed domains</div>
             </div>
             <div>
